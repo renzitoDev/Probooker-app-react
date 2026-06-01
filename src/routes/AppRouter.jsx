@@ -12,6 +12,8 @@ import PrivateRoute from "../components/PrivateRoute";
 import PanelCitasProfesional from "../pages/PanelCitasProfesional";
 import MisReservas from "../pages/MisReservas";
 import DirectorioProfesionales from "../pages/DirectorioProfesionales";
+import DashboardProfesional from "../pages/DashboardProfesional";
+import NotFound from "../pages/NotFound";
 
 
 export default function AppRouter() {
@@ -45,11 +47,12 @@ export default function AppRouter() {
               </PrivateRoute>
             }
           />
+
           <Route
-            path="/perfil-profesional/:id_profesional"
+            path="/dashboard-profesional"
             element={
               <PrivateRoute tipo="profesional">
-                <PerfilProfesional />
+                <DashboardProfesional />
               </PrivateRoute>
             }
           />
@@ -73,7 +76,7 @@ export default function AppRouter() {
           />
 
         {/* Agrega aquí más rutas a futuro */}
-        <Route path="*" element={<h1>404 No encontrado</h1>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
